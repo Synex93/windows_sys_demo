@@ -1,0 +1,47 @@
+[Version]
+Signature   = "`$WINDOWS NT`$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderString%
+CatalogFile = windows_sys_demo.cat
+DriverVer   = 04/09/2026,1.0.0.0
+PnpLockDown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskId1%,,,""
+
+[SourceDisksFiles]
+windows_sys_demo.sys = 1,,
+
+[Manufacturer]
+%StdMfg%=Standard,NTamd64.10.0...16299
+
+[Standard.NTamd64.10.0...16299]
+%DeviceDesc%=MyDevice, root\WINDOWS_SYS_DEMO_HW_ID
+
+[MyDevice.NTamd64]
+CopyFiles=Drivers_Dir
+
+[Drivers_Dir]
+windows_sys_demo.sys
+
+[MyDevice.NTamd64.Services]
+AddService = windows_sys_demo, %SPSVCINST_ASSOCSERVICE%, MyService_Install
+
+[MyService_Install]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\windows_sys_demo.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ProviderString         = "UNSAFE-TEAM"
+StdMfg                 = "(Standard system devices)"
+DiskId1                = "Windows Sys Demo Installation Disk"
+DeviceDesc             = "Windows Sys Demo Driver"
+ServiceDesc            = "Windows Sys Demo Service"

@@ -1,0 +1,36 @@
+[package]
+name = "windows-sys-demo"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[dependencies]
+wdk = { git = "https://github.com/microsoft/windows-drivers-rs.git", features = [
+    "nightly",
+] }
+wdk-alloc = { git = "https://github.com/microsoft/windows-drivers-rs.git" }
+wdk-panic = { git = "https://github.com/microsoft/windows-drivers-rs.git" }
+wdk-sys = { git = "https://github.com/microsoft/windows-drivers-rs.git", features = [
+    "nightly",
+] }
+
+[build-dependencies]
+wdk-build = { git = "https://github.com/microsoft/windows-drivers-rs.git" }
+
+[lib]
+crate-type = ["cdylib"]
+
+[package.metadata.wdk.driver-model]
+driver-type = "WDM"
+
+[features]
+default = ["nightly"]
+nightly = ["wdk/nightly", "wdk-sys/nightly"]
+
+[profile.dev]
+panic = "abort"
+lto = true
+
+[profile.release]
+panic = "abort"
+lto = true
